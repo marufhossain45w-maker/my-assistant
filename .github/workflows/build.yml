@@ -8,7 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o project.zip -d src
+        run: |
+          LAST=$( { ls project.zip 2>/dev/null; ls project\ \(*\).zip 2>/dev/null | sort -V; } | tail -1 )
+          echo "Using: $LAST"
+          unzip -o "$LAST" -d src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
